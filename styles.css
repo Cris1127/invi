@@ -1,0 +1,771 @@
+:root {
+  --bg-blue: #2563eb;
+  --card-bg: #ffffff;
+  --accent-yellow: #facc15;
+  --accent-green: #22c55e;
+  --accent-pink: #f472b6;
+  --accent-red: #ef4444;
+  --border-color: #000000;
+  --shadow: 6px 6px 0px #000000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-blue);
+  background-image: radial-gradient(#1d4ed8 2px, transparent 2px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  overflow-x: hidden;
+  overflow-x: clip;
+  position: relative;
+}
+
+.page-wrap {
+  width: 100%;
+  max-width: 480px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* En escritorio los stickers salen de las filas y flotan en las 4 esquinas */
+.stickers-row {
+  display: contents;
+}
+
+body.hide-stickers .sticker,
+body.hide-stickers .stickers-row {
+  display: none;
+}
+
+.sticker {
+  position: fixed;
+  width: 95px;
+  height: 95px;
+  object-fit: cover;
+  border: 3px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0px #000;
+  background: #fff;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.top-left { top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); transform: rotate(-6deg); }
+.top-right { top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); transform: rotate(6deg); }
+.bottom-left { bottom: max(16px, env(safe-area-inset-bottom)); left: max(16px, env(safe-area-inset-left)); transform: rotate(5deg); }
+.bottom-right { bottom: max(16px, env(safe-area-inset-bottom)); right: max(16px, env(safe-area-inset-right)); transform: rotate(-5deg); }
+
+.container {
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.card {
+  display: none;
+  background: var(--card-bg);
+  border: 4px solid var(--border-color);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 8px 8px 0px #000000;
+  text-align: center;
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card.active {
+  display: block;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 0.35s ease;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--accent-yellow);
+  border: 3px solid var(--border-color);
+  box-shadow: 3px 3px 0px #000;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+h1, h2 {
+  font-size: clamp(1.38rem, 5.2vw, 1.75rem);
+  line-height: 1.2;
+  margin-bottom: 8px;
+  color: #000;
+  overflow-wrap: break-word;
+}
+
+.subtitle {
+  color: #374151;
+  font-size: clamp(0.92rem, 3.6vw, 1rem);
+  line-height: 1.45;
+  margin-bottom: 20px;
+}
+
+.intro-subtitle {
+  margin-bottom: 16px;
+}
+
+/* Imagen de la nueva pantalla de portada */
+.intro-image-wrap {
+  width: 100%;
+  margin-bottom: 18px;
+  border: 3px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 5px 5px 0px #000;
+  background: #eff6ff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-image {
+  display: block;
+  width: 100%;
+  max-height: min(50dvh, 360px);
+  object-fit: contain; /* Usa "cover" si prefieres que llene todo el marco recortando bordes */
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Botones neobrutalistas */
+.buttons-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  min-height: 92px;
+  width: 100%;
+}
+
+.btn {
+  border: 3px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px 24px;
+  min-height: 48px;
+  max-width: 100%;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, font-size 0.2s ease, padding 0.2s ease;
+  user-select: none;
+  touch-action: manipulation;
+  overflow-wrap: break-word;
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0px #000;
+}
+
+.btn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.btn-yes {
+  background: var(--accent-green);
+  color: #000;
+}
+
+.btn-no {
+  background: var(--accent-red);
+  color: #fff;
+  z-index: 999;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Botón "No" cuando muestra un GIF */
+.btn-no.is-gif {
+  width: clamp(86px, 24vw, 112px);
+  height: clamp(86px, 24vw, 112px);
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-no.is-gif img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.btn-primary {
+  background: var(--accent-yellow);
+  color: #000;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #000;
+}
+
+.full-width {
+  width: 100%;
+  margin-top: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 7px 7px 0px #000;
+  }
+  .option-chip:not(:disabled):hover {
+    background: #fef9c3;
+  }
+}
+
+/* Formularios e inputs (>= 16px para evitar auto-zoom en iOS) */
+.form-group {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 0.94rem;
+  color: #000;
+}
+
+.neo-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 3px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 16px;
+  color: #000;
+  box-shadow: 4px 4px 0px #000;
+  outline: none;
+  background: #fff;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.neo-input[type="date"] {
+  display: block;
+  line-height: 1.3;
+}
+
+.neo-input:focus {
+  background: #fef9c3;
+}
+
+.helper-note {
+  display: none;
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: #dbeafe;
+  color: #1e3a8a;
+  border: 2px solid #000;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.helper-note.visible {
+  display: block;
+}
+
+.grid-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.option-chip {
+  appearance: none;
+  -webkit-appearance: none;
+  color: #000;
+  background: #f9fafb;
+  border: 3px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px 8px;
+  min-height: 48px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #000;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  word-break: break-word;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, opacity 0.12s ease;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.option-chip:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000;
+}
+
+.option-chip.selected {
+  background: var(--accent-pink);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #000;
+}
+
+.chip-status {
+  display: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.option-chip:disabled {
+  background: #e5e7eb;
+  color: #6b7280;
+  border-style: dashed;
+  box-shadow: 2px 2px 0px #9ca3af;
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.option-chip:disabled .chip-label {
+  text-decoration: line-through;
+}
+
+.option-chip:disabled .chip-status {
+  display: block;
+}
+
+.error-msg {
+  display: none;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #000;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: left;
+  box-shadow: 3px 3px 0px #000;
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+.nav-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.nav-row .btn-yes {
+  flex: 1;
+}
+
+/* Resumen final */
+.summary-box {
+  background: #fef08a;
+  border: 3px solid #000;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: left;
+  box-shadow: 4px 4px 0px #000;
+  margin-bottom: 18px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.summary-row + .summary-row {
+  margin-top: 6px;
+}
+
+/* Animación del coche (GPU friendly) */
+.road-scene {
+  position: relative;
+  height: 62px;
+  background: #e0f2fe;
+  border: 3px solid #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.road-line {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  border-bottom: 3px dashed #000;
+}
+
+.destination {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.car-track {
+  position: absolute;
+  left: 12px;
+  right: 60px;
+  bottom: 10px;
+  height: 36px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.car-mover {
+  width: 100%;
+  text-align: left;
+  animation: driveToDate 3.2s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.car-emoji {
+  display: inline-block;
+  font-size: 1.75rem;
+  line-height: 1;
+  transform: scaleX(-1);
+}
+
+@keyframes driveToDate {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(100% - 2.4rem)); }
+}
+
+/* Celulares y tablets pequeñas: los stickers se acomodan arriba y abajo de la tarjeta */
+@media (max-width: 768px) {
+  .stickers-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 4px;
+    gap: 12px;
+  }
+
+  .sticker {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: clamp(64px, 19vw, 84px);
+    height: clamp(64px, 19vw, 84px);
+    border-radius: 12px;
+  }
+
+  .card {
+    border-width: 3px;
+    padding: 22px 16px;
+    box-shadow: 6px 6px 0px #000;
+  }
+
+  .buttons-area {
+    flex-direction: column;
+    min-height: 120px;
+  }
+}
+
+/* Teléfonos muy angostos (ej. 320px - 360px) */
+@media (max-width: 360px) {
+  .grid-options {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-row {
+    flex-direction: column-reverse;
+  }
+
+  .nav-row .btn {
+    width: 100%;
+  }
+}
+
+/* Pantallas muy bajas (horizontal o teclado abierto) */
+@media (max-height: 540px) {
+  .stickers-bottom {
+    display: none;
+  }
+}
+
+/* Respeto a usuarios con movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .car-mover,
+  .shake {
+    animation: none;
+  }
+  .btn,
+  .option-chip {
+    transition: none;
+  }
+}
+/* Campo desplegable cuando toca "Tú dime la hora" */
+.neo-input[type="time"] {
+  display: block;
+  line-height: 1.3;
+}
+
+.custom-time-wrap {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fef9c3;
+  border: 3px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0px #000;
+  animation: popIn 0.25s ease;
+}
+
+.custom-time-wrap[hidden] {
+  display: none;
+}
+
+.custom-time-wrap label {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+/* Calendario propio (bloquea fechas pasadas en iPhone, Android y PC) */
+.neo-calendar {
+  width: 100%;
+  background: #fff;
+  border: 3px solid var(--border-color);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 4px 4px 0px #000;
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cal-month-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #000;
+  text-align: center;
+}
+
+.cal-nav-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--accent-yellow);
+  color: #000;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000;
+  touch-action: manipulation;
+}
+
+.cal-nav-btn:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #000;
+}
+
+.cal-nav-btn:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  border-color: #9ca3af;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.cal-weekdays,
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-weekdays {
+  margin-bottom: 6px;
+}
+
+.cal-weekdays span {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.cal-empty {
+  display: block;
+}
+
+.cal-day {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  background: #f9fafb;
+  color: #000;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.cal-day:not(:disabled):active {
+  transform: translate(1px, 1px);
+}
+
+.cal-day.is-today:not(.selected) {
+  background: #dbeafe;
+  border-style: dashed;
+}
+
+.cal-day.selected {
+  background: var(--accent-pink);
+  box-shadow: 2px 2px 0px #000;
+  transform: translate(-1px, -1px);
+}
+
+.cal-day.is-past,
+.cal-day:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  border-color: #d1d5db;
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.selected-date-display {
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: #dcfce7;
+  color: #000;
+  border: 2px solid #000;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 360px) {
+  .neo-calendar {
+    padding: 8px;
+  }
+  .cal-weekdays,
+  .cal-days {
+    gap: 3px;
+  }
+  .cal-day {
+    min-height: 34px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+  }
+}
+
+/* Reajuste de tamaños en Paso 2 (solo Comida) */
+#step-3 .subtitle {
+  margin-bottom: 18px;
+}
+
+#step-3 .form-group {
+  margin-bottom: 20px;
+}
+
+.food-grid {
+  gap: 12px;
+}
+
+.food-grid .option-chip {
+  min-height: 58px;
+  padding: 14px 10px;
+  font-size: 0.96rem;
+}
+
+@media (max-width: 768px) {
+  .food-grid {
+    gap: 10px;
+  }
+
+  .food-grid .option-chip {
+    min-height: 54px;
+    padding: 12px 8px;
+    font-size: 0.92rem;
+  }
+}

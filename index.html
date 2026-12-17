@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Vista previa al compartir el link por WhatsApp / IG / TikTok -->
+  <meta property="og:title" content="Tengo una pregunta para ti xd" />
+  <meta property="og:description" content="Abre esto cuando tengas tiempo libre ☺️" />
+  <meta property="og:type" content="website" />
+
+  <title>Tengo una pregunta para ti xd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="page-wrap">
+    <!-- En celular se ven arriba de la tarjeta; en PC flotan en las esquinas -->
+    <div class="stickers-row stickers-top" aria-hidden="true">
+      <img id="sticker-tl" class="sticker top-left" alt="" width="95" height="95" loading="eager" decoding="async" />
+      <img id="sticker-tr" class="sticker top-right" alt="" width="95" height="95" loading="eager" decoding="async" />
+    </div>
+
+    <main class="container">
+      <!-- PASO 0: Nueva pantalla de portada con imagen y botón Continuar -->
+      <section id="step-0" class="card active">
+        <span id="intro-badge" class="badge"></span>
+        <h1 id="intro-title"></h1>
+        <p id="intro-text" class="subtitle intro-subtitle"></p>
+
+        <div class="intro-image-wrap">
+          <img id="intro-image" class="intro-image" alt="" loading="eager" decoding="async" />
+        </div>
+
+        <button type="button" id="btn-continue" class="btn btn-primary full-width">Continuar ➡️</button>
+      </section>
+
+      <!-- PASO 1: Pregunta principal -->
+      <section id="step-1" class="card">
+        <span class="badge">Estoy seguro que no tocarás el botón de "No" JAJAJA</span>
+        <h1 id="main-title">¿Quieres salir conmigo?</h1>
+        <p id="main-subtitle" class="subtitle"></p>
+
+        <div class="buttons-area" id="buttons-area">
+          <button type="button" id="btn-yes" class="btn btn-yes">¡SÍ! 💖</button>
+          <button type="button" id="btn-no" class="btn btn-no">No 😢</button>
+        </div>
+      </section>
+
+      <!-- PASO 2: Fecha y Hora -->
+      <section id="step-2" class="card">
+        <span class="badge">PASO 1 DE 2 📅</span>
+        <h2 id="step2-title"></h2>
+        <p id="step2-subtitle" class="subtitle"></p>
+
+        <div class="form-group">
+          <label id="date-label">Elige el día:</label>
+          <input type="hidden" id="date-input" required />
+
+          <div class="neo-calendar" id="custom-calendar" role="group" aria-labelledby="date-label">
+            <div class="cal-header">
+              <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="Mes anterior">◀</button>
+              <span id="cal-month-title" class="cal-month-title"></span>
+              <button type="button" id="cal-next" class="cal-nav-btn" aria-label="Mes siguiente">▶</button>
+            </div>
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+            </div>
+            <div id="cal-days" class="cal-days"></div>
+          </div>
+
+          <p id="selected-date-display" class="selected-date-display" aria-live="polite"></p>
+        </div>
+
+        <div class="form-group">
+          <label>Elige el horario:</label>
+          <div id="time-options" class="grid-options"></div>
+          <div id="custom-time-wrap" class="custom-time-wrap" hidden>
+            <label for="custom-time-input">¿A qué hora te queda mejor?</label>
+            <input type="time" id="custom-time-input" class="neo-input" />
+          </div>
+        </div>
+
+        <p id="error-step2" class="error-msg" role="alert" aria-live="polite"></p>
+        <button type="button" id="btn-to-step3" class="btn btn-primary full-width">Siguiente ➡️</button>
+      </section>
+
+      <!-- PASO 3: Comida -->
+      <section id="step-3" class="card">
+        <span class="badge">PASO 2 DE 2 🍽️</span>
+        <h2 id="step3-title"></h2>
+        <p id="step3-subtitle" class="subtitle"></p>
+
+        <div class="form-group">
+          <label>¿Qué comemos?</label>
+          <div id="food-options" class="grid-options food-grid"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="extra-note">Algo distinto que quisieras?</label>
+          <input
+            type="text"
+            id="extra-note"
+            class="neo-input"
+            enterkeyhint="done"
+            maxlength="200"
+            placeholder="Ej: Quiero bubble tea o pasar por..."
+          />
+        </div>
+
+        <p id="error-step3" class="error-msg" role="alert" aria-live="polite"></p>
+        <div class="nav-row">
+          <button type="button" id="btn-back-step2" class="btn btn-secondary">⬅️ Atrás</button>
+          <button type="button" id="btn-confirm" class="btn btn-yes">Confirmar ☺️</button>
+        </div>
+      </section>
+
+      <!-- PASO 4: Confirmación y moto animada -->
+      <section id="step-4" class="card">
+        <span class="badge">LISTO! 🎉</span>
+        <h2 id="final-title"></h2>
+        <p id="final-message" class="subtitle"></p>
+
+        <div id="summary-box" class="summary-box"></div>
+
+        <!-- Escena de la moto animada (GPU con transform) -->
+        <div class="road-scene" aria-hidden="true">
+          <div class="car-track">
+            <div class="car-mover">
+              <span class="car-emoji">🏍️💨</span>
+            </div>
+          </div>
+          <div class="destination">📍</div>
+          <div class="road-line"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- En celular se ven abajo de la tarjeta; en PC flotan en las esquinas -->
+    <div class="stickers-row stickers-bottom" aria-hidden="true">
+      <img id="sticker-bl" class="sticker bottom-left" alt="" width="95" height="95" loading="eager" decoding="async" />
+      <img id="sticker-br" class="sticker bottom-right" alt="" width="95" height="95" loading="eager" decoding="async" />
+    </div>
+  </div>
+
+  <!-- Librería ligera para confeti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
