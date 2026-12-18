@@ -129,6 +129,7 @@
 
         <!-- Escena de la moto animada (GPU con transform) -->
         <div class="road-scene" aria-hidden="true">
+          <button type="button" id="btn-exit" class="btn btn-primary full-width btn-exit">Listo, salir</button>
           <div class="car-track">
             <div class="car-mover">
               <span class="car-emoji">🏍️💨</span>
@@ -139,6 +140,19 @@
         </div>
       </section>
     </main>
+
+    <!-- PASO 5: Pantalla de despedida -->
+      <section id="step-5" class="card">
+        <span id="bye-badge" class="badge"></span>
+        <h2 id="bye-title">Misión cumplida</h2>
+
+        <div class="bye-gif-wrap">
+          <img id="bye-gif" class="bye-gif" alt="Misión cumplida" loading="eager" decoding="async" />
+        </div>
+
+        <p id="bye-message" class="subtitle bye-message">Ya puedes cerrar esto.</p>
+        <button type="button" id="btn-back-summary" class="btn btn-secondary bye-back-btn">⬅️ Ver resumen</button>
+      </section>
 
     <!-- En celular se ven abajo de la tarjeta; en PC flotan en las esquinas -->
     <div class="stickers-row stickers-bottom" aria-hidden="true">

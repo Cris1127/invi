@@ -679,7 +679,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const fechaLegible = formatearFechaBonita(state.fecha);
 
     btnConfirm.disabled = true;
-    btnConfirm.textContent = "Agendando... 💌";
+    btnConfirm.textContent = "Agendando...";
 
     if (CONFIG.web3formsAccessKey && CONFIG.web3formsAccessKey !== "PEGA_AQUI_TU_ACCESS_KEY") {
       try {
@@ -724,4 +724,56 @@ document.addEventListener("DOMContentLoaded", () => {
     showStep(4);
     lanzarConfeti(130, 90);
   });
+
+  // Pantalla de despedida (Paso 5)
+  const byeBadge = document.getElementById("bye-badge");
+  const byeTitle = document.getElementById("bye-title");
+  const byeMessage = document.getElementById("bye-message");
+  const byeGif = document.getElementById("bye-gif");
+  const byeGifWrap = byeGif ? byeGif.closest(".bye-gif-wrap") : null;
+  const btnExit = document.getElementById("btn-exit");
+  const btnBackSummary = document.getElementById("btn-back-summary");
+
+  if (byeBadge) {
+    if (CONFIG.textos.badgeDespedida) {
+      byeBadge.textContent = CONFIG.textos.badgeDespedida;
+      byeBadge.style.display = "";
+    } else {
+      byeBadge.style.display = "none";
+    }
+  }
+
+  if (byeTitle) {
+    byeTitle.textContent = CONFIG.textos.tituloDespedida || "Misión cumplida";
+  }
+
+  if (byeMessage) {
+    byeMessage.textContent = CONFIG.textos.mensajeDespedida || "Ya puedes cerrar esto.";
+  }
+
+  if (byeGif && byeGifWrap) {
+    if (CONFIG.textos.gifDespedida) {
+      byeGif.src = CONFIG.textos.gifDespedida;
+      byeGif.alt = CONFIG.textos.altGifDespedida || "Misión cumplida";
+      byeGifWrap.style.display = "";
+    } else {
+      byeGifWrap.style.display = "none";
+    }
+  }
+
+  if (btnExit && CONFIG.textos.botonSalir) {
+    btnExit.textContent = CONFIG.textos.botonSalir;
+  }
+
+  if (btnExit) {
+    btnExit.addEventListener("click", () => {
+      showStep(5);
+    });
+  }
+
+  if (btnBackSummary) {
+    btnBackSummary.addEventListener("click", () => {
+      showStep(4);
+    });
+  }
 });

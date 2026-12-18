@@ -564,6 +564,7 @@ h1, h2 {
     transition: none;
   }
 }
+
 /* Campo desplegable cuando toca "Tú dime la hora" */
 .neo-input[type="time"] {
   display: block;
@@ -588,6 +589,7 @@ h1, h2 {
   margin-bottom: 6px;
   font-size: 0.9rem;
 }
+
 /* Calendario propio (bloquea fechas pasadas en iPhone, Android y PC) */
 .neo-calendar {
   width: 100%;
@@ -767,5 +769,51 @@ h1, h2 {
     min-height: 54px;
     padding: 12px 8px;
     font-size: 0.92rem;
+  }
+}
+
+/* Botón de salir (Paso 4) y pantalla de despedida (Paso 5) */
+.btn-exit {
+  margin-top: 20px;
+}
+
+#step-5 .bye-gif-wrap {
+  width: 100%;
+  margin: 18px 0 16px;
+  border: 3px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0px #000;
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#step-5 .bye-gif {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 48vh;
+  max-height: 48dvh;
+  object-fit: contain;
+}
+
+#step-5 .bye-message {
+  margin: 4px 0 18px;
+  font-size: 1.05rem;
+}
+
+#step-5 .bye-back-btn {
+  width: auto;
+  min-width: 160px;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  #step-5 .bye-gif {
+    max-height: 42vh;
+    max-height: 42dvh;
   }
 }

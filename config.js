@@ -19,7 +19,14 @@ const CONFIG = {
     subtituloPaso3: "Que te gusta más?",
 
     tituloFinal: "Salida Confirmada! 🏍️💨",
-    mensajeFinal: "Listo. Paso por ti entonces :3"
+    mensajeFinal: "Listo. Paso por ti entonces :3",
+
+    botonSalir: "Listo, salir",
+    badgeDespedida: "", // Déjalo en "" para que no salga etiqueta arriba
+    tituloDespedida: "Misión cumplida",
+    mensajeDespedida: "Ya puedes cerrar esto.",
+    gifDespedida: "assets/mision-cumplida.gif", // Guarda tu GIF ahí o pega una URL directa de Giphy
+    altGifDespedida: "Misión cumplida"
   },
 
   // 4. Stickers de las 4 esquinas (puedes poner URLs de GIFs o rutas locales como "assets/gatito1.gif")
