@@ -15,16 +15,16 @@ const CONFIG = {
     tituloPaso2: "Ya ves que tenía razón? JAJAJA 😜",
     subtituloPaso2: "Qué día y hora te queda mejor?",
 
-    tituloPaso3: "Podemos ir a comer algo tu dime",
-    subtituloPaso3: "Que te gusta más?",
+    tituloPaso3: "Podriamos ir a comer algo tu dime?",
+    subtituloPaso3: "O hacer algo que tu quieras?, alla abajito puedes decirme :)",
 
     tituloFinal: "Salida Confirmada! 🏍️💨",
-    mensajeFinal: "Listo. Paso por ti entonces :3",
+    mensajeFinal: "Llegaré por ti entonces 😊",
 
     botonSalir: "Listo, salir",
     badgeDespedida: "", // Déjalo en "" para que no salga etiqueta arriba
-    tituloDespedida: "Misión cumplida",
-    mensajeDespedida: "Ya puedes cerrar esto.",
+    tituloDespedida: "Misión cumplida JAJAJA",
+    mensajeDespedida: "Hasta Pocoyó se puso contento que dijiste que si JAJAJA, ya puedes cerrar esta ventana ",
     gifDespedida: "assets/mision-cumplida.gif", // Guarda tu GIF ahí o pega una URL directa de Giphy
     altGifDespedida: "Misión cumplida"
   },
@@ -66,7 +66,7 @@ const CONFIG = {
   // 7. Opciones de comida (edita, agrega o quita las que quieras)
   comidas: [
     { emoji: "🍕", nombre: "Pizza" },
-    { emoji: "🌮", nombre: "Tacos" },
+    { emoji: "🌮", nombre: "Tacos (de pastor no Obvio JAJA" },
     { emoji: "🍔", nombre: "Hamburguesas" },
     { emoji: "🍝", nombre: "Pasta / Lasagna" },
     { emoji: "🍦", nombre: "Helado" },

@@ -666,7 +666,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const notaTexto = extraNoteInput.value.trim();
 
     if (!state.comida && !notaTexto) {
-      mostrarError("error-step3", "¡Elige una opción de comida o escribe algo distinto! 🍽️");
+      mostrarError("error-step3", "¡Elige alguna opción de comida o escribe que te gustaría! 🍽️");
       extraNoteInput.focus();
       return;
     }
@@ -716,7 +716,7 @@ document.addEventListener("DOMContentLoaded", () => {
       resumenDatos.push(["🍽️ Comida", state.comida]);
       if (notaTexto) resumenDatos.push(["💬 Algo distinto", notaTexto]);
     } else {
-      resumenDatos.push(["🍽️ Antojo", notaTexto]);
+      resumenDatos.push(["🍽️ Quisiera...", notaTexto]);
     }
 
     renderResumen(resumenDatos);
