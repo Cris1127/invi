@@ -80,7 +80,7 @@ const CONFIG = {
     mostrarStickers: false,       // Cambia a true si quieres los 4 stickers también aquí
     badge: "",                    // Déjalo en "" si solo quieres el título, imagen y botón
     titulo: "Antes que nada mi amigo Joan pasa a saludarte",
-    texto: "Y a desearte que pases un bonito dia/noche ☺️",
+    texto: "Y a desearte que pases un bonito dia/noche ☺️ (Porque sino luego dicen que uno no es educado :v JAJAJA)",
     imagen: "assets/portada.jpg", // Guarda tu imagen en assets/ (cuida mayúsculas/minúsculas)
     altImagen: "Portada de la invitación",
     botonContinuar: "Continuar ➡️"
